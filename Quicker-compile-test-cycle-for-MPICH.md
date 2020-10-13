@@ -70,9 +70,9 @@ A few convenience bash alias will also help the build-test cycle:
 
 ## What's left -- build in seconds
 
-The compile time of MPICH is largely spent in repeatedly compiling nested inline headers. If we allow rearrangement of the source code then we potentially can accelerate the compiling significantly. This is possible if we put the source code in a meta form -- similar to what is done by Knuth in his literate programming, `WEB`. If we eliminate the repeated compiling and eliminate linking, then we should be able to compile MPICH instantaneously.
+The compile time of MPICH is largely spent in repeatedly compiling nested inline headers. If we allow rearrangement of the source code then we potentially can accelerate the compilation significantly. This is possible if we put the source code in a meta form -- similar to what is done by Knuth in his literate programming -- `WEB`. If we eliminate the repeated compiling and eliminate linking, then we should be able to compile MPICH instantaneously.
 
-Unfortunately, the transform of the source code will interfere with my development work, so for now, the 1 minute overhead has to be tolerated. 
+Unfortunately, the transforming of the source code will interfere with my development work, so for now, the 1 minute overhead need be tolerated. 
  
 
 
