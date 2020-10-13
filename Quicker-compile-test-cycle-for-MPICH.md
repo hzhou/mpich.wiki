@@ -2,6 +2,7 @@ A short compile-test cycle is critical for developer productivity.
 
 We are very bad at interruptions. When we have to wait for a build to finish for more than a few minutes, we'll shift our attention to somewhere else. Then it will be difficult for us to remind ourselves to check back. And when we do get back, we will have a hard time recall the context and slow to resume. Of course the action of getting back to our old task interrupts the new tasks that we have shifted into ...
 
+## Baseline - 10 minutes and up
 The official build process for MPICH is very slow and tedious:
 1. `git submodule init && git submodule update`
 2. `./autogen.sh`
@@ -19,6 +20,7 @@ On my relatively powerful work station:
 
 If you are building on your laptop, your timing will be longer, maybe much longer...
 
+## Hack sub modules and `autogen` -- `40 sec` config + `1 min` compile 
 It is easy to recognize that there are a lot of things happen during this build process that an opportunist like me would feel like skipping. However, much of the steps to accelerate the build will involve large churn to build scripts and shortcut the long established autotool paradigm. Thus, it is slow and difficult to get real acceleration into the official MPICH. So meanwhile, I resolve to hacking --
 
 First prebuild sub modules.
@@ -38,7 +40,7 @@ Alias `mymake="perl path/to/mymake.pl"
 
 There are two ways of using mymake.
 
-1. Use vanilla `configure`
+* Use vanilla `configure`
 ```
 $ mymake --with-prefix=$PWD/_inst --with-device=ch4:ofi --disable-fortran --disable-romio --enable-g=dbg
 $ make install
@@ -50,7 +52,8 @@ Hydra is completely separate from the mpich build since most of the time we don'
 
 With this approach, step 1 takes `42 sec`. It is faster than official `configure` (let alone skipping of `autogen`) because it skips most of the sub modules. `make install` is also faster because it uses a lean `Makefile` rather than the monster from `automake`. `mymake` parses the automake Makefile and simplifies it.
 
-2. Use the quick mode
+
+## Hack Autoconf and Automake -- instant config + `1 min` compile
 ```
 $ mymake --with-prefix=$PWD/_inst --with-device=ch4:ofi --disable-fortran --disable-romio --enable-g=dbg -quick
 $ make install
@@ -65,7 +68,11 @@ A few convenience bash alias will also help the build-test cycle:
 * `mymake_ofi`    -- alias to your common configure line
 * `set_lib`       -- set up paths to your newly installed mpich (`$PWD/_inst`) and ready to test
 
+## What's left -- build in seconds
 
+The compile time of MPICH is largely spent in repeatedly compiling nested inline headers. If we allow rearrangement of the source code then we potentially can accelerate the compiling significantly. This is possible if we put the source code in a meta form -- similar to what is done by Knuth in his literate programming, `WEB`. If we eliminate the repeated compiling and eliminate linking, then we should be able to compile MPICH instantaneously.
+
+Unfortunately, the transform of the source code will interfere with my development work, so for now, the 1 minute overhead has to be tolerated. 
  
 
 
