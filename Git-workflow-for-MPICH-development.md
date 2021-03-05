@@ -1,7 +1,7 @@
 ### Command aliases
 
 Some of aliases (and functions) in my `.bashrc` that may be useful for other developers --
-```
+```sh
 alias gitlog='git log -n 25 --format="format:%h %ad %s" --date="format:%m/%d %H:%M"'
 alias gitlog_more='git log -n 100 --format="format:%h %ad %s" --date="format:%m/%d %H:%M"'
 alias git-log='git log --stat'
