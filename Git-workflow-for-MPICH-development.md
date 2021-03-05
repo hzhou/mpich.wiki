@@ -3,9 +3,7 @@
 Some of aliases (and functions) in my `.bashrc` that may be useful for other developers --
 ```sh
 alias gitlog='git log -n 25 --format="format:%h %ad %s" --date="format:%m/%d %H:%M"'
-alias gitlog_more='git log -n 100 --format="format:%h %ad %s" --date="format:%m/%d %H:%M"'
-alias git-log='git log --stat'
-alias gitls='git ls-tree -r --name-only main'
+
 alias gitpick='git cherry-pick'
 alias gitupdate='git checkout main && git pull && git push gh-hzhou && git checkout @{-1}'
 alias gitbranch="git rev-parse --abbrev-ref HEAD"
@@ -23,7 +21,6 @@ alias gitrca="git add --all && git rebase --continue"
 alias gitra="git commit --amend"
 alias gitraa="git commit -a --amend"
 
-alias gitok="perl $HOME/bin/git_commit_ok.pl"
 alias git_branch_delete="git branch --merged main | grep -v main | xargs git branch -D"
 
 function git_branch_delete_remote {
@@ -38,10 +35,6 @@ function gitrii {
 function git_reset_last_merge {
     local commit=`git log -1 --merges --pretty=format:'%h'`
     git reset --hard $commit
-}
-function git_re_date {
-    local commit=`git log -1 --merges --pretty=format:'%h'`
-    git_re_date.pl $commit
 }
 
 ```
